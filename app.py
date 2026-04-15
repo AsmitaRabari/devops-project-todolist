@@ -1,0 +1,34 @@
+from flask import Flask, render_template, request, redirect
+
+app = Flask(__name__)
+
+tasks = []
+
+@app.route("/", methods=["GET", "POST"])
+def home():
+    if request.method == "POST":
+        task = request.form.get("task")
+        if task:
+            tasks.append({"text": task, "done": False})
+        return redirect("/")
+    
+    return render_template("index.html", tasks=tasks)
+
+@app.route("/delete/<int:index>")
+def delete(index):
+    if 0 <= index < len(tasks):
+        tasks.pop(index)
+    return redirect("/")
+
+@app.route("/complete/<int:index>")
+def complete(index):
+    if 0 <= index < len(tasks):
+        tasks[index]["done"] = True
+    return redirect("/")
+
+@app.route("/health")
+def health():
+    return "OK", 200
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000, debug=True)

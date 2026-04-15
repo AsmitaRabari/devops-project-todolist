@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devops-flask-app
+spec:
+  replicas: 2  # Number of app replicas (i.e., containers) to run
+  selector:
+    matchLabels:
+      app: devops-flask-app
+  template:
+    metadata:
+      labels:
+        app: devops-flask-app
+    spec:
+      containers:
+      - name: devops-flask-app
+        image: asmita15/devops-flask-app:latest 
+        ports:
+        - containerPort: 5000  # Port inside the container
